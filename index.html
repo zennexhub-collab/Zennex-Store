@@ -3,204 +3,537 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="style.css" />
-    <title>ZenneX</title>
+    <title>Justify</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background-color: black;
+        font-family: Arial, Helvetica, sans-serif;
+        color: white;
+        overflow-x: hidden;
+      }
+
+      /* HEADER */
+
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 25px 5%;
+        position: absolute;
+        width: 100%;
+        color: white;
+        gap: 165px;
+        box-shadow: 0px 1px 2px white;
+      }
+
+      header a {
+        color: white;
+        text-decoration: none;
+        text-align: center;
+        font-size: 1.1rem;
+        margin-left: 50px;
+        font-weight: bold;
+        padding-bottom: 8px;
+        transition: 0.5s;
+      }
+
+      header a:hover {
+        padding: 10px 20px;
+        border: 2px dashed rgb(5, 239, 5);
+      }
+
+      nav {
+        display: flex;
+        gap: 40px;
+        justify-content: space-between;
+        align-items: center;
+        flex: 1;
+      }
+
+      .header-btn1 {
+        display: inline-block;
+        padding: 10px 30px;
+        background-color: rgb(2, 215, 2);
+        border: 2px solid white;
+        color: white;
+        font-size: 1rem;
+        border-radius: 10px;
+        font-weight: bold;
+        transition: 0.5s;
+      }
+
+      .header-btn1:hover {
+        background-color: white;
+        border: 2px solid green;
+        color: black;
+      }
+
+      .phone-nav {
+        display: none;
+      }
+
+      .hero {
+        width: 100%;
+        min-height: 600px;
+        height: 100vh;
+        max-height: 800px;
+        background-color: gray;
+        display: flex;
+        position: relative;
+      }
+
+      .hero-img {
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        object-fit: cover;
+        filter: brightness(40%);
+      }
+
+      .hero-content {
+        top: 55%;
+        transform: translateY(-50%);
+        left: 8%;
+        width: min(450px, 85%);
+        position: absolute;
+        color: white;
+        box-shadow: 0px 0px 8px white;
+        padding: 40px;
+        border-radius: 20px;
+        z-index: 20;
+      }
+
+      .hero-title {
+        color: rgb(0, 184, 0);
+      }
+
+      .hero-desc {
+        margin-top: 20px;
+        max-width: 350px;
+        margin-bottom: 20px;
+        font-style: italic;
+        font-weight: bold;
+        line-height: 1.6;
+      }
+
+      .hero-search-bar {
+        height: 39px;
+        width: 220px;
+        max-width: 100%;
+        padding-left: 20px;
+        border-radius: 20px;
+        border: 2px solid white;
+        background-color: black;
+        color: white;
+      }
+
+      .hero-button {
+        padding: 10px 30px;
+        background-color: black;
+        color: white;
+        border-radius: 20px;
+        border: 2px solid green;
+        transition: 0.5s;
+      }
+
+      .hero-button:hover {
+        background-color: transparent;
+      }
+
+      .sec-stn {
+        background-color: black;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 50px;
+        padding: 30px 5%;
+      }
+
+      .services-content {
+        flex: 1 1 400px;
+        min-width: 0;
+      }
+
+      .services-image {
+        height: 350px;
+        flex: 1 1 150px;
+        min-width: 0;
+      }
+
+      .service-imgs {
+        display: flex;
+        gap: 20px;
+        margin-top: -80px;
+        flex: 1.5 1 500px;
+        min-width: 0;
+        z-index: 200;
+      }
+
+      .ser-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 20px;
+        border: 3px solid green;
+      }
+
+      .services-content h1 {
+        color: green;
+        font-family: Georgia, "Times New Roman", Times, serif;
+        border-top: 2px solid white;
+        padding-top: 20px;
+      }
+
+      .services-content p {
+        margin-top: 20px;
+        font-style: italic;
+        padding-bottom: 20px;
+        border-bottom: 2px solid white;
+        line-height: 1.7;
+      }
+
+      .slide {
+        height: 65vh;
+        position: sticky;
+        top: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      .first,
+      .fourth {
+        width: 100%;
+        background-color: yellow;
+        z-index: 1;
+      }
+      .sec,
+      .fifth {
+        width: 100%;
+        background-color: blue;
+        z-index: 2;
+      }
+      .third {
+        width: 100%;
+        background-color: red;
+        z-index: 3;
+      }
+      .fourth {
+        z-index: 4;
+      }
+      .fifth {
+        z-index: 5;
+      }
+
+      .normal {
+        height: 600px;
+        background-color: rgb(247, 0, 255);
+        display: flex;
+        flex-shrink: 1;
+      }
+      .str {
+        height: 100%;
+        width: 255px;
+      }
+      .fir {
+        background-color: teal;
+        transition: 0.5s;
+      }
+      .sec1 {
+        background-color: royalblue;
+        transition: 0.5s;
+      }
+      .thi {
+        background-color: skyblue;
+        transition: 0.5s;
+      }
+      .four {
+        background-color: cyan;
+        transition: 0.5s;
+      }
+      .fif {
+        background-color: darkblue;
+        transition: 0.5s;
+      }
+      .fir:hover,
+      .sec1:hover,
+      .thi:hover,
+      .four:hover,
+      .fif:hover {
+        width: 350px;
+      }
+
+      @media (max-width: 600px) {
+        header {
+          padding: 20px;
+          gap: 10px;
+        }
+
+        .appname {
+          font-size: 1.4rem;
+        }
+
+        .phone-nav {
+          display: block;
+          padding: 10px 20px;
+          background-color: transparent;
+          border: 2px solid rgb(0, 230, 0);
+          color: rgb(0, 228, 0);
+          font-weight: bold;
+          cursor: pointer;
+          transition: 0.5s;
+        }
+
+        .phone-nav:hover {
+          background-color: black;
+          border: 2px solid gray;
+        }
+
+        .navigation {
+          position: absolute;
+          display: none;
+          flex-direction: column;
+          gap: 25px;
+          background-color: #222;
+          padding: 30px 20px;
+          width: 90%;
+          top: 85px;
+          left: 5%;
+          align-items: center;
+          border-radius: 20px;
+          z-index: 100;
+        }
+
+        .navigation.show {
+          display: flex;
+        }
+
+        .navigation div {
+          display: flex;
+          gap: 20px;
+          flex-direction: column;
+          align-items: center;
+        }
+
+        .navigation a {
+          margin: 0;
+        }
+
+        .header-btn1 {
+          padding: 12px 35px;
+          margin-top: 10px;
+          font-size: 1rem;
+        }
+
+        .hero {
+          height: 700px;
+        }
+
+        .hero-content {
+          top: 50%;
+          left: 5%;
+          transform: translateY(-50%);
+          width: 90%;
+          max-width: none;
+          padding: 20px;
+          box-shadow: none;
+        }
+
+        .hero-title {
+          font-size: 2rem;
+        }
+
+        .hero-desc {
+          font-size: 0.95rem;
+          line-height: 1.6;
+        }
+
+        .hero-search-bar {
+          width: 100%;
+          margin-bottom: 10px;
+        }
+
+        .hero-button {
+          width: 100%;
+        }
+
+        .sec-stn {
+          flex-direction: column;
+          margin-top: 0;
+          padding: 60px 20px;
+          gap: 40px;
+        }
+
+        .services-content {
+          width: 100%;
+          flex: none;
+        }
+
+        .services-content h1 {
+          font-size: 1.8rem;
+        }
+
+        .service-imgs {
+          width: 100%;
+          flex: none;
+          margin-top: 0;
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 15px;
+        }
+
+        .services-image {
+          width: 100%;
+          height: 230px;
+        }
+
+        .services-image:last-child {
+          grid-column: 1 / -1;
+          height: 280px;
+        }
+        
+        .str {
+          height: 100%;
+          width: 80px;
+        }
+
+        .normal {
+          height: 500px;
+        }
+
+        .fir:hover,
+        .sec1:hover,
+        .thi:hover,
+        .four:hover,
+        .fif:hover {
+          width: 150px;
+        }
+      }
+    </style>
   </head>
+
   <body>
-    <div class="header">
-      <div class="logo">
-        <img href="index.html" src="images/zennexhub.png" alt="Logo" />
-        <h2 class="store-name">Zenne<span class="X">X</span></h2>
-      </div>
-      <div class="links">
-        <a href="index.html" class="Home">Home</a>
-        <a href="products.html" class="Products">Products</a>
-        <a href="contact.html" class="Contact">Contact</a>
-        <a href="service.html" class="Service">Services</a>
-      </div>
-      <img class="cartlogo" src="images/cartlogo.jpg" alt="Cart" />
-    </div>
+    <main>
+      <section class="hero-stn">
+        <div class="hero">
+          <video class="hero-img" autoplay muted loop playsinline>
+            <source src="images/video.mp4" type="video/mp4" />
+          </video>
 
-    <div class="hero">
-      <div class="hero-img-section">
-        <img src="images/hero-image.jpg" alt="Hero Image" class="hero-img" />
-      </div>
-      <div class="hero-content">
-        <h1 class="hero-title">Everything Digital, All in One Place.</h1>
-        <p class="hero-description">
-          Explore a world of digital products, from e-books and online courses
-          to templates, software, and creative resources. Discover valuable
-          digital tools designed to help you learn, create, and grow.
-        </p>
-        <a href="service.html" class="hero-button">Explore More</a>
-        <a href="products.html" class="hero-btn">Let Begin shopping</a>
-      </div>
-    </div>
+          <header>
+            <div class="logo-stn">
+              <h2 class="appname">JUSTIFY</h2>
+            </div>
 
-    <div class="second-section">
-      <div class="sec-image-div">
-        <img src="images/sec-image.jpg" alt="" class="sec-image" />
-      </div>
-      <div class="sec-content">
-        <h1 class="sec-head">Discover Digital Products Made for You</h1>
-        <p class="sec-description">
-          Find the right digital resources to boost your creativity, improve
-          your skills, and make everyday tasks easier.Explore our collection of
-          carefully selected digital products, all available at your fingertips.
-        </p>
-        <a href="service.html" class="sec-btn">Learn more</a>
-      </div>
-    </div>
+            <button class="phone-nav">MENU</button>
 
-    <div class="third-section">
-      <div class="boxes">
-        <h2 class="box-head">Instant Downloads</h2>
-        <p class="box-descrip">
-          Get instant access to your purchased digital products without waiting
-          or delays.
-        </p>
-      </div>
-      <div class="boxes">
-        <h2 class="box-head">High-Quality Resources</h2>
-        <p class="box-descrip">
-          Our digital products are carefully curated to ensure top-notch quality
-          and value.
-        </p>
-      </div>
-      <div class="boxes">
-        <h2 class="box-head">Secure Payments</h2>
-        <p class="box-descrip">
-          Shop with confidence knowing that your payment information is
-          protected and secure.
-        </p>
-      </div>
-    </div>
+            <nav class="navigation">
+              <div>
+                <a href="">Home</a>
+                <a href="">Services</a>
+                <a href="">Contact</a>
+                <a href="">Support</a>
+              </div>
 
-    <div class="forth-section">
-      <div class="boxes">
-        <h2 class="box-head">Affordable Prices</h2>
-        <p class="box-descrip">
-          Get access to useful digital resources at prices that fit your budget.
-        </p>
-      </div>
-      <div class="boxes">
-        <h2 class="box-head">High-Quality Products</h2>
-        <p class="box-descrip">
-          Discover carefully selected digital products designed to meet your
-          needs and expectations.
-        </p>
-      </div>
-      <div class="boxes">
-        <h2 class="box-head">Secure Shopping</h2>
-        <p class="box-descrip">
-          Enjoy a safe and reliable shopping experience with secure payments and
-          easy access to your purchases.
-        </p>
-      </div>
-    </div>
+              <div class="header-btn">
+                <a href="login.html" class="header-btn1"> Get Started </a>
+              </div>
+            </nav>
+          </header>
 
-    <div class="product-section">
-      <h2 class="section-title">Featured Digital Products</h2>
-      <div class="product-grid">
-        <div class="product-card">
-          <img
-            src="images/Gaming mouse.jpg"
-            alt="Product 1"
-            class="product-image"
-          />
-          <h3 class="product-title">Gaming Mouse 1</h3>
-          <p class="product-description">
-            Experience smooth movement, precise control, and comfortable gaming
-            with a high-performance mouse.
-          </p>
-          <button class="product-button">Buy Now</button>
+          <div class="hero-content">
+            <h1 class="hero-title">TRAVEL CONVINIENTLY WITH JUSTIFY</h1>
+
+            <p class="hero-desc">
+              We make travel a lot easier and when it comes to travel
+              experience, Justify is the perfect match. Enjoy comfortable
+              journeys at affordable prices with confidence.
+            </p>
+
+            <input type="text" placeholder="Search" class="hero-search-bar" />
+
+            <button class="hero-button">Explore More</button>
+          </div>
         </div>
-        <div class="product-card">
-          <img
-            src="images/keyboard.jpg"
-            alt="Product 2"
-            class="product-image"
-          />
-          <h3 class="product-title">Mechanical Keyboard</h3>
-          <p class="product-description">
-            Enjoy the tactile feedback and responsive keys of our premium
-            mechanical keyboard.
+      </section>
+
+      <section class="sec-stn">
+        <div class="services-content">
+          <h1>Explore the World, Your Way</h1>
+
+          <p>
+            Discover beautiful destinations, explore new cultures, and create
+            unforgettable memories with Justify. We make every journey simple,
+            comfortable.
           </p>
-          <button class="product-button">Buy Now</button>
         </div>
-        <div class="product-card">
-          <img
-            src="images/hearphone.jpg"
-            alt="Product 3"
-            class="product-image"
-          />
-          <h3 class="product-title">Wireless Headphones</h3>
-          <p class="product-description">
-            Immerse yourself in crystal-clear sound with our premium wireless
-            headphones.
-          </p>
-          <button class="product-button">Buy Now</button>
+
+        <div class="service-imgs">
+          <div class="services-image">
+            <img
+              class="ser-img"
+              src="images/img5.jpg"
+              alt="Travel destination"
+            />
+          </div>
+
+          <div class="services-image">
+            <img
+              class="ser-img"
+              src="images/img4.png"
+              alt="Beautiful destination"
+            />
+          </div>
+
+          <div class="services-image">
+            <img class="ser-img" src="images/img3.jpeg" alt="Travel scenery" />
+          </div>
         </div>
-        <div class="product-card">
-          <img src="images/monitor.jpg" alt="Product 4" class="product-image" />
-          <h3 class="product-title">Gaming Monitor</h3>
-          <p class="product-description">
-            Experience stunning visuals and smooth performance with our
-            high-resolution gaming monitor.
-          </p>
-          <button class="product-button">Buy Now</button>
+      </section>
+
+      <section class="sec-A">
+        <div class="first slide">first page</div>
+        <div class="sec slide">second page</div>
+        <div class="third slide">Third page</div>
+        <div class="fourth slide">Third page</div>
+        <div class="fifth slide">Third page</div>
+      </section>
+      <div class="normal">
+        <div class="img-str">
+          <div class="str fir"></div>
         </div>
-        <div class="product-card">
-          <img src="images/stand.jpg" alt="Product 5" class="product-image" />
-          <h3 class="product-title">Laptop Stand</h3>
-          <p class="product-description">
-            Elevate your laptop to a comfortable height for better ergonomics
-            and improved productivity.
-          </p>
-          <button class="product-button">Buy Now</button>
+
+        <div class="img-str">
+          <div class="str sec1"></div>
         </div>
-        <div class="product-card">
-          <img src="images/flash.jpg" alt="Product 5" class="product-image" />
-          <h3 class="product-title">USB Flash Drive</h3>
-          <p class="product-description">
-            High-speed USB flash drive with ample storage capacity.
-          </p>
-          <button class="product-button">Buy Now</button>
+
+        <div class="img-str">
+          <div class="str thi"></div>
         </div>
-        <div class="product-card">
-          <img
-            src="images/motherboard.jpg"
-            alt="Product 5"
-            class="product-image"
-          />
-          <h3 class="product-title">Motherboard</h3>
-          <p class="product-description">
-            High-quality motherboard with advanced features for optimal
-            performance.
-          </p>
-          <button class="product-button">Buy Now</button>
+
+        <div class="img-str">
+          <div class="str four"></div>
+        </div>
+
+        <div class="img-str">
+          <div class="str fif"></div>
         </div>
       </div>
-    </div>
+    </main>
 
-    <div class="fifth-section">
-      <div class="fith-image-sec">
-        <img src="images/Gaming mouse.jpg" alt="" class="fifth-img" />
-      </div>
-      <div class="fifth-sec-content">
-        <h1 class="fifth-head">Build, Create, and Work Smarter</h1>
-        <p class="fifth-description">
-          Discover high-quality digital products designed to simplify your
-          workflow and strengthen your skills. Browse our carefully selected
-          collection and find the right tools to turn your ideas into results.
-        </p>
-        <a href="contact.html" class="fifth-button1">Contact us</a>
-        <a href="service.html" class="fifth-button2">Request Quotes</a>
-      </div>
-    </div>
+    <script>
+      const nav = document.querySelector(".navigation");
+      const phoneNav = document.querySelector(".phone-nav");
 
-    <footer>
-      <p>&copy; 2026 Zennex Digital Hub. All rights reserved.</p>
-    </footer>
+      phoneNav.addEventListener("click", () => {
+        nav.classList.toggle("show");
+      });
+    </script>
   </body>
 </html>
